@@ -2,7 +2,7 @@
 # Restart after editing:  sudo systemctl restart inkframe
 
 [app]
-start_mode = "weather"          # "weather", "slideshow", "potd" or "calendar" (the last mode used wins after a restart)
+start_mode = "weather"          # "weather", "today", "slideshow", "potd" or "calendar" (the last mode used wins after a restart)
 
 [display]
 saturation = 0.5                # 0..1; higher = punchier colours in photos
@@ -41,6 +41,14 @@ sources = [
 days = 7                        # how many days ahead to list
 week_start = "sunday"           # or "monday"
 interval_minutes = 5            # how often to check; only redraws when something changed
+
+[today]                         # day at a glance (hold button A); meant to be left up all day
+interval_minutes = 15           # how often to check the weather and calendars
+# The screen is only redrawn for a new day, a changed calendar, or weather news:
+# temp_change = 10              # the temperature moves this far from what's shown (default 10 °F / 5 °C),
+                                # or today's high or low forecast moves this far
+rain_change = 30                # a part of the day's chance of rain moves this many points
+min_gap_minutes = 60            # at most one weather-prompted redraw in this long
 
 [potd]                          # Wikimedia Commons picture of the day (button C)
 interval_minutes = 60           # how often to check for a new day's picture

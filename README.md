@@ -1,6 +1,6 @@
 # InkFrame
 
-A weather dashboard, photo slideshow, Wikimedia picture of the day and calendar for the Pimoroni Inky Impression, running on a Raspberry Pi.
+A weather dashboard, day at a glance, photo slideshow, Wikimedia picture of the day and calendar for the Pimoroni Inky Impression, running on a Raspberry Pi.
 
 Supported panels (detected automatically):
 
@@ -22,6 +22,7 @@ On the 6-colour Spectra panel, anything drawn in orange (the sun's rays, the sun
 | B | Photo slideshow |
 | C | Wikimedia Commons Picture of the Day |
 | D | Calendar |
+| Hold A (2 s) | Day at a glance |
 | Hold D (2 s) | Clean the screen to reduce ghosting, then redraw (on the Spectra panel: black, then white, then redraw) |
 
 Pressing the button for the mode that's already showing refreshes it: the next photo in the slideshow, or fresh weather or calendar data. Buttons act when released, so a hold can be told apart from a press.
@@ -56,6 +57,25 @@ Set `rotate` under `[display]` in `config.toml`, then `sudo systemctl restart in
 | `90` or `270` | portrait: one is each way up, so if `90` comes out upside down, use `270` |
 
 In portrait the weather lists the next 6 days with one day per row, and the calendar puts the month and today's weather above the events. Photos are cropped to the tall shape; set `fit = "fit"` under `[slideshow]` to show landscape photos whole.
+
+## Day at a glance
+
+Hold button A for a screen meant to be left up all day: the weather now, the day in four parts (morning, afternoon, evening, overnight) with the temperature range and chance of rain for each, sunrise and sunset, the next day or two, and today's and tomorrow's events from the calendars under `[calendar]`. With no calendar linked, the right-hand side shows the next 24 hours instead.
+
+![Day at a glance preview](docs/today.png)
+
+It checks the weather and calendars every 15 minutes but only redraws the screen when there's news:
+
+- a new day;
+- an event today or tomorrow was added, removed or moved;
+- the temperature is 10 °F (5 °C) or more away from the one on screen;
+- rain, snow or a thunderstorm has started or stopped;
+- the forecast for a part of the day still to come has changed: rain or snow appearing or disappearing, or its chance of rain moving by 30 points;
+- today's forecast high or low has moved by 10 °F (5 °C).
+
+When the weather prompted the redraw, the header says why (for example `Temp fell 11° - 2:15 PM`), and so does the log. Weather redraws happen at most once an hour, so a showery day doesn't keep the screen flashing. On an ordinary day expect a handful of redraws, mostly from the temperature rising and falling. The thresholds are under `[today]` in `config.toml`; raise `temp_change` for fewer redraws. Pressing hold-A again redraws straight away.
+
+Events that have finished stay listed unless the list is too long to fit, since removing them would mean a redraw each time.
 
 ## Photos
 
@@ -129,6 +149,7 @@ inkframe/
   display.py        Inky wrapper, palette, dry-run previews
   buttons.py        side buttons via libgpiod
   modes/weather.py  Open-Meteo dashboard (no API key needed)
+  modes/today.py    day at a glance; redraws only on news
   modes/slideshow.py
   modes/potd.py     Wikimedia Commons picture of the day
   modes/calendar_mode.py  month grid + agenda from iCal links

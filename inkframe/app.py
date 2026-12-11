@@ -5,6 +5,7 @@ Buttons:
   B  photo slideshow
   C  Wikimedia Commons picture of the day
   D  calendar
+  Hold A for 2 seconds for the day at a glance.
   Hold D for 2 seconds to clean the screen (reduces ghosting), then redraw.
 
 Pressing the button for the mode already showing refreshes it
@@ -28,7 +29,8 @@ from .fonts import font
 from .modes import MODES
 
 log = logging.getLogger("inkframe")
-BUTTON_MODES = {"A": "weather", "B": "slideshow", "C": "potd", "D": "calendar"}
+BUTTON_MODES = {"A": "weather", "B": "slideshow", "C": "potd", "D": "calendar",
+                "A_hold": "today"}
 DEFAULT_CONFIG = Path(__file__).resolve().parent.parent / "config.toml"
 
 
@@ -60,7 +62,7 @@ class App:
         """Turn a button label into (clean_first, advance)."""
         if label == "D_hold":
             return True, False
-        mode = BUTTON_MODES.get(label.removesuffix("_hold"))
+        mode = BUTTON_MODES.get(label) or BUTTON_MODES.get(label.removesuffix("_hold"))
         if mode is None:
             return None
         advance = self.mode == mode
