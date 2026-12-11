@@ -64,6 +64,8 @@ Hold button A for a screen meant to be left up all day: the weather now, the day
 
 ![Day at a glance preview](docs/today.png)
 
+Behind the temperature is a small landscape that follows the weather: sun, cloud, rain, snow on white hills, fog, a thunderstorm, and a moonlit version at night. It's drawn in the panel's solid colours so it stays crisp. Set `art = false` under `[today]` for a plain weather icon instead.
+
 It checks the weather and calendars every 15 minutes but only redraws the screen when there's news:
 
 - a new day;
@@ -150,6 +152,7 @@ inkframe/
   buttons.py        side buttons via libgpiod
   modes/weather.py  Open-Meteo dashboard (no API key needed)
   modes/today.py    day at a glance; redraws only on news
+  scene.py          the weather landscape drawn behind it
   modes/slideshow.py
   modes/potd.py     Wikimedia Commons picture of the day
   modes/calendar_mode.py  month grid + agenda from iCal links

@@ -14,6 +14,7 @@ from PIL import ImageDraw
 
 from ..display import BLACK, BLUE, ORANGE, RED, WHITE, new_canvas
 from ..fonts import font
+from ..scene import draw_scene
 from .calendar_mode import CalendarMode, _fit
 from .weather import CODES, KIND_COLOUR, WeatherMode, _clock, draw_icon
 
@@ -221,22 +222,32 @@ class TodayMode:
         """Now, the parts of the day, then sunrise/sunset and as many coming days as fit."""
         cur, daily, i = data["current"], data["daily"], self._day_index(data)
         label, kind = CODES.get(cur["weather_code"], ("Unknown", "cloudy"))
-        draw_icon(d, kind, x0 + 12, 46, 100, night=not cur.get("is_day", 1))
-        d.text((x0 + 122, 40), f"{round(cur['temperature_2m'])}°", font=font(76, True), fill=BLACK)
-        d.text((x0 + 126, 128), label, font=font(21, True), fill=KIND_COLOUR[kind])
+        night = not cur.get("is_day", 1)
+        y = 194
+        if self.cfg["art"]:
+            # A little landscape behind the block; the figures sit on its ground strip.
+            ground = draw_scene(d, kind, night, (x0, 37, x1, y))
+            top, plain = 34, ground == WHITE
+        else:
+            draw_icon(d, kind, x0 + 12, 46, 100, night=night)
+            d.line((x0 + 10, y, x1 - 10, y), fill=BLACK)
+            top, plain = 40, True
+        d.text((x0 + 122, top), f"{round(cur['temperature_2m'])}°", font=font(76, True), fill=BLACK)
+        # The white edge keeps the label readable where it crosses the scenery.
+        d.text((x0 + 126, top + 87), label, font=font(21 if x1 - x0 >= 400 else 18, True),
+               fill=KIND_COLOUR[kind],
+               stroke_width=2, stroke_fill=WHITE)
         x = x0 + 16
         for name, value, colour in (
                 ("High", f"{round(daily['temperature_2m_max'][i])}°", RED),
                 ("Low", f"{round(daily['temperature_2m_min'][i])}°", BLUE),
                 ("Rain", f"{daily['precipitation_probability_max'][i] or 0}%", BLUE)):
-            d.text((x, 164), name, font=font(16), fill=BLACK)
+            d.text((x, 166), name, font=font(16), fill=BLACK if plain else WHITE)
             x += d.textlength(name + " ", font=font(16))
-            d.text((x, 163), value, font=font(17, True), fill=colour)
+            d.text((x, 165), value, font=font(17, True), fill=colour if plain else WHITE)
             x += d.textlength(value, font=font(17, True)) + 16
 
         # Parts of the day
-        y = 194
-        d.line((x0 + 10, y, x1 - 10, y), fill=BLACK)
         parts = self._parts(data)
         col = (x1 - x0 - 12) / max(len(parts), 1)
         small = col < 90

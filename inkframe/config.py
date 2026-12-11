@@ -40,6 +40,7 @@ DEFAULTS = {
         "interval_minutes": 5,   # how often to check; only redraws when something changed
     },
     "today": {
+        "art": True,             # a small landscape that matches the weather, behind the temperature
         "interval_minutes": 15,  # how often to check; only redraws when something noteworthy changed
         "min_gap_minutes": 60,   # at most one weather-prompted redraw in this long
         "rain_change": 30,       # redraw when a part of the day's chance of rain moves this many points

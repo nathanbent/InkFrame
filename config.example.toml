@@ -43,6 +43,7 @@ week_start = "sunday"           # or "monday"
 interval_minutes = 5            # how often to check; only redraws when something changed
 
 [today]                         # day at a glance (hold button A); meant to be left up all day
+art = true                      # a small landscape that matches the weather; false = a plain icon
 interval_minutes = 15           # how often to check the weather and calendars
 # The screen is only redrawn for a new day, a changed calendar, or weather news:
 # temp_change = 10              # the temperature moves this far from what's shown (default 10 °F / 5 °C),
