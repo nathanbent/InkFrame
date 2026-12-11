@@ -39,6 +39,13 @@ DEFAULTS = {
         "week_start": "sunday",  # or "monday"
         "interval_minutes": 5,   # how often to check; only redraws when something changed
     },
+    "today": {
+        "art": True,             # a small landscape that matches the weather, behind the temperature
+        "interval_minutes": 15,  # how often to check; only redraws when something noteworthy changed
+        "min_gap_minutes": 60,   # at most one weather-prompted redraw in this long
+        "rain_change": 30,       # redraw when a part of the day's chance of rain moves this many points
+        # "temp_change": 10,     # redraw when the temperature moves this far (default 10 °F / 5 °C)
+    },
     "potd": {
         "interval_minutes": 60,  # how often to check whether the day's picture has changed
         "caption": True,         # title and credit strip along the bottom
